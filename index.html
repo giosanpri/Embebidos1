@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arquitecturas de Computadoras y Sistemas Embebidos | Hub Interactivo</title>
+  <meta name="description" content="Plataforma interactiva de estudio sobre arquitecturas computacionales (Von Neumann, Harvard, ARM, RISC-V, Apple Silicon) y sistemas embebidos (Arduino, ESP32, STM32, Raspberry Pi) con simuladores en tiempo real.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Interactive Background Canvas -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- Scroll Progress Indicator -->
+  <div id="scroll-progress-bar" class="scroll-progress-bar"></div>
+
+  <!-- Header & Navigation -->
+  <header class="site-header">
+    <div class="header-container">
+      <a href="#" class="brand">
+        <div class="brand-icon">⚡</div>
+        <span>EMBEDDED<span style="color:var(--accent-cyan)">.LAB</span></span>
+        <span class="brand-tag">v2.4 Live</span>
+      </a>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#sec-von-neumann" class="nav-link">Arquitecturas</a></li>
+          <li><a href="#sec-npu" class="nav-link">NPU & M-Series</a></li>
+          <li><a href="#sec-os" class="nav-link">Sistemas Operativos</a></li>
+          <li><a href="#sec-isa" class="nav-link">ISA RISC/CISC</a></li>
+          <li><a href="#sec-arduino" class="nav-link">Arduino</a></li>
+          <li><a href="#sec-esp32" class="nav-link">ESP32</a></li>
+          <li><a href="#sec-stm32" class="nav-link">STM32</a></li>
+          <li><a href="#sec-raspberry" class="nav-link">Raspberry Pi</a></li>
+          <li><a href="#sec-matcher" class="nav-link" style="color:var(--accent-emerald);">🎯 Matcher</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="search-input" class="search-input" placeholder="Buscar tema...">
+        </div>
+        <button id="sound-toggle" class="sound-toggle-btn" title="Activar/Desactivar Efectos de Sonido Sintetizados">🔇</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="main-wrapper">
+
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+      <div class="hero-pill">
+        <span class="pulse-dot"></span>
+        <span>ANÁLISIS TÉCNICO COMPLETO & SIMULADORES EN VIVO</span>
+      </div>
+      <h1 class="hero-title">
+        Arquitecturas de Computadoras & <br>
+        <span class="gradient-text">Sistemas Embebidos Modernos</span>
+      </h1>
+      <p class="hero-description">
+        Desde las bases clásicas de Von Neumann y Harvard, pasando por la aceleración tensorial NPU y memoria unificada ARM, hasta la ingeniería de microcontroladores y SBCs en tiempo real.
+      </p>
+
+      <div class="hero-stats">
+        <div class="hero-stat-card">
+          <div class="hero-stat-number">2</div>
+          <div class="hero-stat-label">Modelos Fundamentales</div>
+        </div>
+        <div class="hero-stat-card">
+          <div class="hero-stat-number">45 TOPS</div>
+          <div class="hero-stat-label">Aceleración NPU Máx</div>
+        </div>
+        <div class="hero-stat-card">
+          <div class="hero-stat-number">4</div>
+          <div class="hero-stat-label">Plataformas Embebidas</div>
+        </div>
+        <div class="hero-stat-card">
+          <div class="hero-stat-number">60 FPS</div>
+          <div class="hero-stat-label">Simuladores en Canvas</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 1. ARQUITECTURA VON NEUMANN -->
+    <!-- ========================================================= -->
+    <section id="sec-von-neumann" class="section-block">
+      <div class="section-header">
+        <span class="section-badge">01. Modelo Clásico</span>
+        <h2 class="section-title">1. Arquitectura Von Neumann</h2>
+        <p class="section-subtitle">
+          Propuesta por John von Neumann en 1945, constituye el fundamento de las computadoras modernas. Su principio central es almacenar <strong>instrucciones y datos dentro del mismo espacio de memoria física</strong>.
+        </p>
+      </div>
+
+      <div class="card-grid-2">
+        <div class="tech-card">
+          <h3 class="card-title"><span class="card-icon">⚙️</span> 1.1 Componentes Principales</h3>
+          <ul class="feature-list">
+            <li class="feature-item">
+              <span class="feature-bullet">▸</span>
+              <div><strong>CPU (Unidad Central de Procesamiento):</strong>
+                <div style="font-size:0.85rem; margin-top:0.2rem; color:var(--text-muted);">
+                  • <em>Unidad de Control (CU):</em> Decodifica y coordina las microoperaciones del sistema.<br>
+                  • <em>Unidad Aritmético-Lógica (ALU):</em> Ejecuta cálculos aritméticos y operaciones lógicas booleanas.<br>
+                  • <em>Registros Internos:</em> Almacenamiento ultrarrápido (PC, IR, MAR, MDR, Acumulador).
+                </div>
+              </div>
+            </li>
+            <li class="feature-item">
+              <span class="feature-bullet">▸</span>
+              <div><strong>Memoria Principal Unificada:</strong> Almacena tanto el código ejecutable como los datos de variables. Requiere acceso secuencial compartido.</div>
+            </li>
+            <li class="feature-item">
+              <span class="feature-bullet">▸</span>
+              <div><strong>Bus de Sistema:</strong> Bus de Datos (bidireccional), Bus de Direcciones (unidireccional) y Bus de Control.</div>
+            </li>
+            <li class="feature-item">
+              <span class="feature-bullet">▸</span>
+              <div><strong>Dispositivos de E/S:</strong> Interfaces para interacción con periféricos externos.</div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="tech-card">
+          <h3 class="card-title"><span class="card-icon">⚖️</span> 1.2 Análisis Técnico: Ventajas y Desventajas</h3>
+          <div class="pros-cons-grid">
+            <div class="pros-box">
+              <div class="pros-title">✓ Ventajas</div>
+              <ul class="feature-list" style="font-size:0.85rem;">
+                <li>• Simplicidad y elegancia en el diseño de hardware.</li>
+                <li>• Máxima flexibilidad de programación y asignación de memoria.</li>
+                <li>• Menor costo de fabricación de chips.</li>
+                <li>• Fácil mantenimiento y depuración.</li>
+              </ul>
+            </div>
+            <div class="cons-box">
+              <div class="cons-title">✗ Desventajas</div>
+              <ul class="feature-list" style="font-size:0.85rem;">
+                <li>• <strong>Cuello de botella de Von Neumann:</strong> La CPU espera porque el bus único no puede transferir instrucción y dato al mismo tiempo.</li>
+                <li>• Límite en la tasa de transferencia global.</li>
+                <li>• Riesgo de sobreescritura accidental o corrupción de código.</li>
+                <li>• Menor capacidad de paralelismo intrínseco.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SIMULADOR INTERACTIVO 1: VON NEUMANN VS HARVARD -->
+      <div class="sim-container">
+        <div class="sim-toolbar">
+          <div class="sim-title-group">
+            <span class="sim-live-tag">SIMULADOR EN TIEMPO REAL</span>
+            <h3 style="font-size:1.1rem; color:#fff;">Flujo de Buses: Von Neumann vs Harvard</h3>
+          </div>
+          <div class="sim-controls">
+            <div class="btn-group">
+              <button id="btn-arch-vn" class="btn-tab active">Modo Von Neumann</button>
+              <button id="btn-arch-hv" class="btn-tab">Modo Harvard</button>
+            </div>
+            <button id="btn-arch-play" class="btn btn-primary">⏸️ Pausar</button>
+            <button id="btn-arch-step" class="btn">⏭️ Paso a Paso</button>
+            <button id="btn-arch-reset" class="btn">🔄 Reiniciar</button>
+            <div style="display:flex; align-items:center; gap:0.5rem; margin-left:0.5rem;">
+              <span style="font-size:0.75rem; font-family:var(--font-mono); color:var(--text-muted);">Velocidad:</span>
+              <input type="range" id="arch-speed-slider" min="0.3" max="2.5" step="0.1" value="1.0" class="slider-custom" style="width:70px;">
+            </div>
+          </div>
+        </div>
+
+        <canvas id="arch-canvas" class="sim-canvas"></canvas>
+
+        <div class="sim-info-bar">
+          <div id="arch-log-text">Cargando simulador...</div>
+          <div class="status-indicator">
+            <span class="dot active"></span>
+            <span id="arch-status-text" style="color:var(--accent-cyan)">Ejecutando ciclos Fetch-Decode-Execute</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 2. ARQUITECTURA HARVARD -->
+    <!-- ========================================================= -->
+    <section id="sec-harvard" class="section-block">
+      <div class="section-header">
+        <span class="section-badge">02. Alta Velocidad & Paralelismo</span>
+        <h2 class="section-title">2. Arquitectura Harvard</h2>
+        <p class="section-subtitle">
+          Separa físicamente las vías de señal y el almacenamiento para instrucciones (código de programa) y datos (variables en RAM), permitiendo <strong>acceso simultáneo y mayor rendimiento sin contención de bus</strong>.
+        </p>
+      </div>
+
+      <div class="card-grid-2">
+        <div class="tech-card">
+          <h3 class="card-title"><span class="card-icon">⚡</span> 2.1 Características Distintivas</h3>
+          <ul class="feature-list">
+            <li class="feature-item">
+              <span class="feature-bullet">▸</span>
+              <div><strong>Memorias Físicamente Independientes:</strong> Una memoria dedicada exclusivamente al código de programa (usualmente Flash ROM) y otra a datos volátiles (SRAM).</div>
+            </li>
+            <li class="feature-item">
+              <span class="feature-bullet">▸</span>
+              <div><strong>Buses Separados:</strong> Bus de instrucciones independiente del bus de datos; ancho de bits optimizable por separado (ej. instrucciones de 16 bits y datos de 8 bits).</div>
+            </li>
+            <li class="feature-item">
+              <span class="feature-bullet">▸</span>
+              <div><strong>Acceso Concurrente:</strong> La CPU puede leer el siguiente código de operación (OpCode) al mismo tiempo que escribe o lee operandos en memoria.</div>
+            </li>
+            <li class="feature-item">
+              <span class="feature-bullet">▸</span>
+              <div><strong>Máxima Determinación Temporal:</strong> Fundamental para sistemas embebidos de tiempo real y microcontroladores.</div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="tech-card">
+          <h3 class="card-title"><span class="card-icon">🚀</span> 2.2 Aplicaciones Modernas</h3>
+          <ul class="feature-list">
+            <li class="feature-item">
+              <span class="feature-bullet">▸</span>
+              <div><strong>Microcontroladores Populares:</strong> Microchips AVR (Arduino ATmega328P), STMicroelectronics STM32 (ARM Cortex-M), Espressif ESP32 (Xtensa).</div>
+            </li>
+            <li class="feature-item">
+              <span class="feature-bullet">▸</span>
+              <div><strong>DSPs (Procesadores de Señales Digitales):</strong> Procesamiento continuo de audio, radar y filtrado digital de alta tasa de muestreo.</div>
+            </li>
+            <li class="feature-item">
+              <span class="feature-bullet">▸</span>
+              <div><strong>Cachés de CPU Moderna (Harvard Modificada):</strong> Procesadores x86 y ARM modernos implementan jerarquías L1 separadas: <em>L1 Instruction Cache (L1i)</em> y <em>L1 Data Cache (L1d)</em>.</div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 3. TENDENCIAS MODERNAS: NPU -->
+    <!-- ========================================================= -->
+    <section id="sec-npu" class="section-block">
+      <div class="section-header">
+        <span class="section-badge">03. Inteligencia Artificial en Silicio</span>
+        <h2 class="section-title">3. Tendencias Modernas: Unidades de Procesamiento Neural (NPU)</h2>
+        <p class="section-subtitle">
+          Aceleradores de hardware especializados diseñados específicamente para operaciones tensoriales de inteligencia artificial y aprendizaje automático, logrando una eficiencia energética sin precedentes.
+        </p>
+      </div>
+
+      <div class="card-grid-3">
+        <div class="tech-card">
+          <h3 class="card-title"><span class="card-icon">🧠</span> Arquitectura Especializada</h3>
+          <ul class="feature-list">
+            <li class="feature-item"><span class="feature-bullet">▸</span> Optimizada para multiplicación masiva de matrices (MatMul) mediante arreglos sistólicos.</li>
+            <li class="feature-item"><span class="feature-bullet">▸</span> Operaciones aceleradas de convolución y tensores.</li>
+            <li class="feature-item"><span class="feature-bullet">▸</span> Precisión cuantitativa reducida para inferencia ultrarrápida: INT8, INT4, FP16, BFloat16.</li>
+          </ul>
+        </div>
+
+        <div class="tech-card">
+          <h3 class="card-title"><span class="card-icon">🔋</span> Eficiencia Energética</h3>
+          <ul class="feature-list">
+            <li class="feature-item"><span class="feature-bullet">▸</span> <strong>Hasta 50x más eficiente</strong> que una GPU tradicional en tareas de inferencia neuronal.</li>
+            <li class="feature-item"><span class="feature-bullet">▸</span> Consumo ultra reducido ideal para dispositivos móviles, relojes inteligentes y Edge AI.</li>
+            <li class="feature-item"><span class="feature-bullet">▸</span> Cero latencia de red al ejecutar modelos locales en el borde (On-Device ML).</li>
+          </ul>
+        </div>
+
+        <div class="tech-card">
+          <h3 class="card-title"><span class="card-icon">🎯</span> Aplicaciones Prácticas</h3>
+          <ul class="feature-list">
+            <li class="feature-item"><span class="feature-bullet">▸</span> Reconocimiento facial, segmentación y visión computacional en tiempo real.</li>
+            <li class="feature-item"><span class="feature-bullet">▸</span> Modelos de lenguaje pequeños (SLMs) y procesamiento de voz natural.</li>
+            <li class="feature-item"><span class="feature-bullet">▸</span> Cancelación activa de ruido y transcripción simultánea.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- SIMULADOR INTERACTIVO NPU SYSTOLIC ARRAY -->
+      <div class="sim-container" style="margin-top:1.5rem;">
+        <div class="sim-toolbar">
+          <div class="sim-title-group">
+            <span class="sim-live-tag">ARREGLO SISTÓLICO NPU</span>
+            <h3 style="font-size:1.1rem; color:#fff;">Multiplicador Tensorial por Hardware (MatMul)</h3>
+          </div>
+          <div class="sim-controls">
+            <button id="npu-btn-run" class="btn btn-primary">🧠 Disparar Inferencia Tensorial INT8</button>
+          </div>
+        </div>
+
+        <canvas id="npu-canvas" class="sim-canvas" style="height:210px;"></canvas>
+
+        <div class="sim-info-bar">
+          <div>Operación: <strong>MatMul C = A × B + Bias</strong> | Aceleración: <strong>Hasta 50x vs GPU estándar</strong></div>
+          <div style="color:var(--accent-emerald);">Flujo de datos sistólico por celdas MAC en paralelo</div>
+        </div>
+      </div>
+
+      <!-- TABLA COMPARATIVA COMERCIAL NPU -->
+      <div class="tech-table-container">
+        <table class="tech-table">
+          <thead>
+            <tr>
+              <th>Fabricante</th>
+              <th>Nombre de la NPU</th>
+              <th>Rendimiento (TOPS)</th>
+              <th>Enfoque Tecnológico</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong style="color:#fff">Apple</strong></td>
+              <td>Neural Engine (SoC M4)</td>
+              <td><span class="badge-tag badge-cyan">38 TOPS</span></td>
+              <td>Inferencia de Apple Intelligence integrada con Memoria Unificada (UMA).</td>
+            </tr>
+            <tr>
+              <td><strong style="color:#fff">Qualcomm</strong></td>
+              <td>Hexagon NPU (Snapdragon X Elite)</td>
+              <td><span class="badge-tag badge-emerald">45 TOPS</span></td>
+              <td>Copilot+ PC, microarquitectura escalar y vectorial de ultra bajo consumo.</td>
+            </tr>
+            <tr>
+              <td><strong style="color:#fff">AMD</strong></td>
+              <td>Ryzen AI (XDNA 2)</td>
+              <td><span class="badge-tag badge-amber">39 TOPS</span></td>
+              <td>Arquitectura de computación espacial en matriz adaptativa.</td>
+            </tr>
+            <tr>
+              <td><strong style="color:#fff">Intel</strong></td>
+              <td>AI Boost (Core Ultra)</td>
+              <td><span class="badge-tag badge-purple">34 TOPS</span></td>
+              <td>Motor de inferencia en mosaico (Tile) integrado en empaquetado Foveros 3D.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:0.8rem; color:var(--text-dim); font-family:var(--font-mono); margin-top:-0.5rem; text-align:right;">
+        * TOPS = Trillones de Operaciones Por Segundo (Trillion Operations Per Second)
+      </p>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 4. PROCESADORES APPLE SILICON (SERIE M) -->
+    <!-- ========================================================= -->
+    <section id="sec-apple-silicon" class="section-block">
+      <div class="section-header">
+        <span class="section-badge">04. Arquitectura de Silicio Unificado</span>
+        <h2 class="section-title">4. Procesadores Apple Silicon (Serie M)</h2>
+        <p class="section-subtitle">
+          Representan un cambio paradigmático en arquitectura de computadoras mediante System on Chip (SoC) basado en ARM con integración masiva de aceleradores y Arquitectura de Memoria Unificada (UMA).
+        </p>
+      </div>
+
+      <div class="card-grid-2">
+        <div class="tech-card">
+          <h3 class="card-title"><span class="card-icon">🧩</span> 4.1 Arquitectura Unificada (UMA)</h3>
+          <ul class="feature-list">
+            <li class="feature-item">
+              <span class="feature-bullet">▸</span>
+              <div><strong>System on Chip (SoC):</strong> CPU, GPU multicore, NPU Neural Engine, controladores Thunderbolt y Secure Enclave en la misma pastilla de silicio.</div>
+            </li>
+            <li class="feature-item">
+              <span class="feature-bullet">▸</span>
+              <div><strong>Eliminación de Copias de Memoria:</strong> A diferencia de arquitecturas tradicionales con PCIe donde la CPU debe copiar datos a la VRAM de la GPU, en UMA todos los núcleos acceden al mismo búfer con cero copias.</div>
+            </li>
+            <li class="feature-item">
+              <span class="feature-bullet">▸</span>
+              <div><strong>Ancho de Banda Masivo:</strong> Desde 100 GB/s en chips base hasta <strong>800 GB/s</strong> en versiones M-Max/Ultra.</div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="tech-card">
+          <h3 class="card-title"><span class="card-icon">💎</span> 4.3 Ventajas de Apple Silicon</h3>
+          <ul class="feature-list">
+            <li class="feature-item"><span class="feature-bullet">▸</span> <strong>Eficiencia Extrema:</strong> Consumo típico de tan solo 10-20W bajo cargas reales de trabajo.</li>
+            <li class="feature-item"><span class="feature-bullet">▸</span> <strong>Rendimiento por Vatio Líder:</strong> Máximo IPC (Instrucciones por Ciclo) en la arquitectura ARM de 64 bits.</li>
+            <li class="feature-item"><span class="feature-bullet">▸</span> <strong>Aceleración de Medios Nativos:</strong> Motores dedicados ProRes, H.264, HEVC y decodificación AV1.</li>
+            <li class="feature-item"><span class="feature-bullet">▸</span> <strong>Seguridad en Hardware:</strong> Coprocesador Secure Enclave con aislamiento de claves criptográficas.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- COMPARATIVA SERIE M -->
+      <div class="tech-table-container">
+        <table class="tech-table">
+          <thead>
+            <tr>
+              <th>Modelo</th>
+              <th>CPU Cores</th>
+              <th>GPU Cores</th>
+              <th>NPU TOPS</th>
+              <th>Capacidad de Memoria</th>
+              <th>Proceso / Arquitectura</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong style="color:var(--accent-cyan)">Apple M1</strong></td>
+              <td>8 Cores (4P + 4E)</td>
+              <td>7 - 8 Cores</td>
+              <td>11 TOPS</td>
+              <td>8 - 16 GB UMA</td>
+              <td>5nm TSMC (ARMv8.5-A)</td>
+            </tr>
+            <tr>
+              <td><strong style="color:var(--accent-cyan)">Apple M2</strong></td>
+              <td>8 Cores (4P + 4E)</td>
+              <td>8 - 10 Cores</td>
+              <td>15.8 TOPS</td>
+              <td>8 - 24 GB UMA</td>
+              <td>5nm de 2da Gen (100 GB/s)</td>
+            </tr>
+            <tr>
+              <td><strong style="color:var(--accent-cyan)">Apple M3</strong></td>
+              <td>8 - 16 Cores</td>
+              <td>10 - 40 Cores</td>
+              <td>18 TOPS</td>
+              <td>8 - 128 GB UMA</td>
+              <td>3nm TSMC (Dynamic Caching)</td>
+            </tr>
+            <tr>
+              <td><strong style="color:var(--accent-cyan)">Apple M4</strong></td>
+              <td>9 - 16 Cores</td>
+              <td>10 - 40 Cores</td>
+              <td><span class="badge-tag badge-emerald">38 TOPS</span></td>
+              <td>16 - 128 GB UMA</td>
+              <td>3nm de 2da Gen (Hasta 800 GB/s)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 5. GESTIÓN DEL SISTEMA OPERATIVO -->
+    <!-- ========================================================= -->
+    <section id="sec-os" class="section-block">
+      <div class="section-header">
+        <span class="section-badge">05. Capa de Software & Kernel</span>
+        <h2 class="section-title">5. Gestión del Sistema Operativo</h2>
+        <p class="section-subtitle">
+          El Sistema Operativo administra los recursos físicos de hardware: procesamiento de CPU, memoria virtual/caché y persistencia en sistemas de archivos.
+        </p>
+      </div>
+
+      <!-- MÁQUINA DE ESTADOS INTERACTIVA DE PROCESOS -->
+      <div class="tech-card">
+        <h3 class="card-title"><span class="card-icon">🔄</span> 5.1 Ciclo de Vida de un Proceso (State Machine)</h3>
+        <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:1rem;">
+          Haz clic en cualquier estado o presiona <strong>"Avanzar Ciclo"</strong> para observar la transición de un hilo o proceso en el Kernel:
+        </p>
+
+        <div class="process-state-graph">
+          <div class="state-node active" data-state="new">
+            <div class="state-node-title">1. NUEVO</div>
+            <div style="font-size:0.75rem; color:var(--text-dim);">Creación PCB</div>
+          </div>
+          <span class="state-arrow">➜</span>
+          <div class="state-node" data-state="ready">
+            <div class="state-node-title">2. LISTO</div>
+            <div style="font-size:0.75rem; color:var(--text-dim);">Cola Scheduler</div>
+          </div>
+          <span class="state-arrow">➜</span>
+          <div class="state-node" data-state="running">
+            <div class="state-node-title">3. EJECUTANDO</div>
+            <div style="font-size:0.75rem; color:var(--text-dim);">Asignado a Core</div>
+          </div>
+          <span class="state-arrow">➜</span>
+          <div class="state-node" data-state="blocked">
+            <div class="state-node-title">4. BLOQUEADO</div>
+            <div style="font-size:0.75rem; color:var(--text-dim);">Espera E/S</div>
+          </div>
+          <span class="state-arrow">➜</span>
+          <div class="state-node" data-state="terminated">
+            <div class="state-node-title">5. TERMINADO</div>
+            <div style="font-size:0.75rem; color:var(--text-dim);">Libera RAM</div>
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-top:1rem;">
+          <div id="os-state-log" style="font-family:var(--font-mono); font-size:0.85rem;">
+            1. NUEVO (New): El proceso se crea en memoria y se asigna un PCB.
+          </div>
+          <div style="display:flex; gap:0.5rem;">
+            <button id="os-btn-next-state" class="btn btn-primary">Avanzar Estado ➜</button>
+            <button id="os-btn-reset-state" class="btn">Reiniciar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-grid-3" style="margin-top:1.5rem;">
+        <div class="tech-card">
+          <h3 class="card-title"><span class="card-icon">⏱️</span> Planificación de CPU</h3>
+          <ul class="feature-list">
+            <li class="feature-item"><span class="feature-bullet">▸</span> <strong>Round Robin:</strong> Asignación circular equitativa mediante rodajas de tiempo fijas (Quantum).</li>
+            <li class="feature-item"><span class="feature-bullet">▸</span> <strong>Por Prioridades:</strong> Procesos críticos o de tiempo real se ejecutan primero (Preemptivo).</li>
+            <li class="feature-item"><span class="feature-bullet">▸</span> <strong>Colas Multinivel:</strong> Retroalimentación dinámica para optimizar tareas I/O vs CPU bound.</li>
+          </ul>
+        </div>
+
+        <div class="tech-card">
+          <h3 class="card-title"><span class="card-icon">💾</span> Gestión de Memoria & Jerarquía</h3>
+          <ul class="feature-list">
+            <li class="feature-item"><span class="feature-bullet">▸</span> <strong>Paginación:</strong> División en marcos fijos (4KB) con Translation Lookaside Buffer (TLB).</li>
+            <li class="feature-item"><span class="feature-bullet">▸</span> <strong>Caché L1:</strong> 32 - 64 KB, latencia &lt; 1 ns.</li>
+            <li class="feature-item"><span class="feature-bullet">▸</span> <strong>Caché L2:</strong> 256 - 512 KB, latencia 2 - 5 ns.</li>
+            <li class="feature-item"><span class="feature-bullet">▸</span> <strong>Caché L3:</strong> 8 - 128 MB, latencia 10 - 20 ns.</li>
+          </ul>
+        </div>
+
+        <div class="tech-card">
+          <h3 class="card-title"><span class="card-icon">📁</span> Sistemas de Archivos</h3>
+          <ul class="feature-list">
+            <li class="feature-item"><span class="feature-bullet">▸</span> <strong>FAT32 / LittleFS:</strong> Estándar ligero para microcontroladores y tarjetas SD en embebidos.</li>
+            <li class="feature-item"><span class="feature-bullet">▸</span> <strong>ext4:</strong> Journaling robusto para distribuciones Linux y Raspberry Pi.</li>
+            <li class="feature-item"><span class="feature-bullet">▸</span> <strong>NTFS / APFS:</strong> Sistemas avanzados con cifrado integrado en Windows y macOS.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 6. CONJUNTOS DE INSTRUCCIONES (ISA) -->
+    <!-- ========================================================= -->
+    <section id="sec-isa" class="section-block">
+      <div class="section-header">
+        <span class="section-badge">06. Arquitectura del Conjunto de Instrucciones</span>
+        <h2 class="section-title">6. Conjuntos de Instrucciones (ISA): RISC vs CISC</h2>
+        <p class="section-subtitle">
+          El ISA define el repertorio de instrucciones que el silicio puede interpretar, los modos de direccionamiento y el modelo de ejecución de memoria.
+        </p>
+      </div>
+
+      <div class="tech-table-container">
+        <table class="tech-table">
+          <thead>
+            <tr>
+              <th>Criterio</th>
+              <th>RISC (Reduced Instruction Set Computer)</th>
+              <th>CISC (Complex Instruction Set Computer)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong style="color:#fff">Tamaño de Instrucciones</strong></td>
+              <td>Instrucciones simples, regulares y de tamaño fijo (32 bits).</td>
+              <td>Instrucciones complejas, variables (1 a 15 bytes).</td>
+            </tr>
+            <tr>
+              <td><strong style="color:#fff">Ciclos por Instrucción</strong></td>
+              <td><span class="badge-tag badge-emerald">1 ciclo por instrucción (Pipelining)</span></td>
+              <td>Múltiples ciclos de reloj por instrucción.</td>
+            </tr>
+            <tr>
+              <td><strong style="color:#fff">Acceso a Memoria</strong></td>
+              <td>Arquitectura Load/Store (solo operaciones aritméticas sobre registros).</td>
+              <td>Instrucciones operan directamente sobre memoria RAM.</td>
+            </tr>
+            <tr>
+              <td><strong style="color:#fff">Registros Disponibles</strong></td>
+              <td>Gran banco de registros de propósito general (32 o más).</td>
+              <td>Menor número de registros de propósito general.</td>
+            </tr>
+            <tr>
+              <td><strong style="color:#fff">Eficiencia & Densidad</strong></td>
+              <td>Alta eficiencia energética, ideal para móviles y embebidos.</td>
+              <td>Mayor densidad de código a expensas de mayor consumo térmico.</td>
+            </tr>
+            <tr>
+              <td><strong style="color:#fff">Ejemplos Reales</strong></td>
+              <td><span class="badge-tag badge-cyan">ARM, RISC-V, MIPS</span></td>
+              <td><span class="badge-tag badge-amber">x86, x86-64 (Intel Core, AMD Ryzen)</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card-grid-2" style="margin-top:1.5rem;">
+        <div class="tech-card">
+          <h3 class="card-title"><span class="card-icon">🛡️</span> 6.2 ARM (Advanced RISC Machine)</h3>
+          <ul class="feature-list">
+            <li class="feature-item"><span class="feature-bullet">▸</span> Arquitectura RISC dominante a nivel mundial (32 y 64 bits).</li>
+            <li class="feature-item"><span class="feature-bullet">▸</span> Evolución de familias: ARMv6, ARMv7, ARMv8 y el moderno ARMv9.</li>
+            <li class="feature-item"><span class="feature-bullet">▸</span> <strong>Perfiles Especializados:</strong>
+              <div style="font-size:0.85rem; margin-top:0.25rem;">
+                • <strong>Cortex-A (Application):</strong> Smartphones, Raspberry Pi, Apple Silicon.<br>
+                • <strong>Cortex-R (Real-time):</strong> Frenos ABS automotrices, discos duros, aviónica.<br>
+                • <strong>Cortex-M (Microcontroller):</strong> STM32, Arduino modernos, wearables.
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="tech-card">
+          <h3 class="card-title"><span class="card-icon">🌐</span> 6.3 RISC-V: La Revolución Open Source</h3>
+          <ul class="feature-list">
+            <li class="feature-item"><span class="feature-bullet">▸</span> <strong>ISA Abierto y Libre de Regalías:</strong> Diseñado en UC Berkeley, sin pago de licencias propietarias.</li>
+            <li class="feature-item"><span class="feature-bullet">▸</span> <strong>Diseño Modular:</strong> Conjunto base RV32I / RV64I + Extensiones (M: Multiplicación, A: Atómicas, F/D: Punto flotante, C: Comprimidas, V: Vectorial).</li>
+            <li class="feature-item"><span class="feature-bullet">▸</span> Adopción masiva en microcontroladores embebidos como la serie ESP32-C (Espressif) y aceleradores Edge AI.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 7. PLATAFORMA ARDUINO -->
+    <!-- ========================================================= -->
+    <section id="sec-arduino" class="section-block">
+      <div class="section-header">
+        <span class="section-badge">07. Microcontroladores Clásicos</span>
+        <h2 class="section-title">7. Plataforma Arduino</h2>
+        <p class="section-subtitle">
+          Pionero en la democratización del hardware libre. Basado en microcontroladores AVR y ARM Cortex-M, ejecuta código en modo <em>Bare Metal</em> (sin sistema operativo intermedio).
+        </p>
+      </div>
+
+      <div class="card-grid-3">
+        <div class="tech-card">
+          <h3 class="card-title"><span class="card-icon">⚡</span> Arduino Uno (R3)</h3>
+          <div style="font-family:var(--font-mono); font-size:0.85rem; color:var(--text-muted);">
+            • <strong>MCU:</strong> ATmega328P (8-bit AVR)<br>
+            • <strong>Reloj:</strong> 16 MHz<br>
+            • <strong>Memoria Flash:</strong> 32 KB<br>
+            • <strong>SRAM:</strong> 2 KB | <strong>EEPROM:</strong> 1 KB<br>
+            • <strong>GPIO:</strong> 14 digitales (6 PWM), 6 ADC (10-bit)
+          </div>
+        </div>
+
+        <div class="tech-card">
+          <h3 class="card-title"><span class="card-icon">🔋</span> Arduino Mega 2560</h3>
+          <div style="font-family:var(--font-mono); font-size:0.85rem; color:var(--text-muted);">
+            • <strong>MCU:</strong> ATmega2560 (8-bit AVR)<br>
+            • <strong>Reloj:</strong> 16 MHz<br>
+            • <strong>Memoria Flash:</strong> 256 KB<br>
+            • <strong>SRAM:</strong> 8 KB | <strong>EEPROM:</strong> 4 KB<br>
+            • <strong>GPIO:</strong> 54 digitales (15 PWM), 16 ADC, 4 UARTs
+          </div>
+        </div>
+
+        <div class="tech-card">
+          <h3 class="card-title"><span class="card-icon">🚀</span> Arduino Nano 33 BLE</h3>
+          <div style="font-family:var(--font-mono); font-size:0.85rem; color:var(--text-muted);">
+            • <strong>MCU:</strong> ARM Cortex-M4 (nRF52840)<br>
+            • <strong>Reloj:</strong> 64 MHz (32-bit)<br>
+            • <strong>Memoria Flash:</strong> 256 KB / 1 MB<br>
+            • <strong>SRAM:</strong> 64 KB / 256 KB<br>
+            • <strong>Extras:</strong> Bluetooth BLE nativo + IMU 9 ejes
+          </div>
+        </div>
+      </div>
+
+      <!-- LABORATORIO INTERACTIVO ARDUINO -->
+      <div class="sim-container">
+        <div class="sim-toolbar">
+          <div class="sim-title-group">
+            <span class="sim-live-tag">LABORATORIO VIRTUAL</span>
+            <h3 style="font-size:1.1rem; color:#fff;">Sandbox de Periféricos: ADC, PWM & UART</h3>
+          </div>
+          <div style="display:flex; align-items:center; gap:1rem;">
+            <div style="display:flex; align-items:center; gap:0.5rem;">
+              <span style="font-size:0.8rem; color:var(--text-muted);">LED Pin D9:</span>
+              <div id="ard-virtual-led" class="virtual-led"></div>
+            </div>
+            <button id="ard-btn-int" class="btn btn-primary">Disparar Interrupción Pin D2</button>
+          </div>
+        </div>
+
+        <div class="hardware-sandbox">
+          <!-- Control Panel -->
+          <div class="control-panel">
+            <div class="control-group">
+              <div class="control-label">
+                <span>🎛️ Potenciómetro Analógico (Entrada Pin A0)</span>
+                <span id="ard-pot-val" class="control-value">512 (2.50V)</span>
+              </div>
+              <input type="range" id="ard-pot-slider" min="0" max="1023" value="512" class="slider-custom">
+              <div style="font-size:0.75rem; color:var(--text-dim);">ADC 10-bit: Convierte 0V-5V en valores enteros de 0 a 1023.</div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>⚡ Modulación PWM (Salida Pin D9 - Timer OCR1A)</span>
+                <span id="ard-pwm-val" class="control-value">128 (Duty: 50%)</span>
+              </div>
+              <input type="range" id="ard-pwm-slider" min="0" max="255" value="128" class="slider-custom">
+              <div style="font-size:0.75rem; color:var(--text-dim);">Genera onda cuadrada a ~490 Hz para regular voltaje promedio en el LED.</div>
+            </div>
+          </div>
+
+          <!-- Live Oscilloscope & Serial Terminal -->
+          <div style="display:flex; flex-direction:column; gap:0.75rem;">
+            <div>
+              <div style="font-size:0.8rem; font-family:var(--font-mono); color:var(--accent-cyan); margin-bottom:0.35rem;">
+                📈 Osciloscopio Digital en Vivo (Salida Pin D9):
+              </div>
+              <canvas id="arduino-osc-canvas" style="width:100%; height:130px; background:#040711; border-radius:6px; border:1px solid rgba(0,240,255,0.2);"></canvas>
+            </div>
+
+            <div>
+              <div style="font-size:0.8rem; font-family:var(--font-mono); color:var(--accent-emerald); margin-bottom:0.35rem;">
+                💻 Monitor Serial UART (9600 Baudios):
+              </div>
+              <div id="ard-serial-terminal" class="terminal-screen">
+                <div class="terminal-line"><span class="timestamp">[BOOT]</span> Arduino Bare Metal iniciado. ADC & Timer configurados.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 8. PLATAFORMA ESP32 -->
+    <!-- ========================================================= -->
+    <section id="sec-esp32" class="section-block">
+      <div class="section-header">
+        <span class="section-badge">08. El Rey del IoT Inalámbrico</span>
+        <h2 class="section-title">8. Plataforma ESP32</h2>
+        <p class="section-subtitle">
+          System on Chip (SoC) de Espressif con doble núcleo Xtensa LX6 / RISC-V a 240 MHz, conectividad Wi-Fi y Bluetooth nativa, y el sistema operativo de tiempo real <strong>FreeRTOS integrado</strong>.
+        </p>
+      </div>
+
+      <div class="card-grid-2">
+        <div class="tech-card">
+          <h3 class="card-title"><span class="card-icon">📡</span> 8.1 Arquitectura del SoC</h3>
+          <ul class="feature-list">
+            <li class="feature-item"><span class="feature-bullet">▸</span> <strong>CPU Dual-Core:</strong> 2 núcleos Xtensa 32-bit LX6 independientes a 240 MHz (o serie ESP32-C con RISC-V).</li>
+            <li class="feature-item"><span class="feature-bullet">▸</span> <strong>Memoria Interna & Externa:</strong> 520 KB SRAM interna, 4 - 16 MB Flash SPI externa y hasta 8 MB PSRAM.</li>
+            <li class="feature-item"><span class="feature-bullet">▸</span> <strong>Radio Integrada:</strong> Wi-Fi 802.11 b/g/n (hasta 150 Mbps) + Bluetooth 4.2 BR/EDR y BLE.</li>
+          </ul>
+        </div>
+
+        <div class="tech-card">
+          <h3 class="card-title"><span class="card-icon">🎛️</span> 8.3 Periféricos Avanzados</h3>
+          <ul class="feature-list">
+            <li class="feature-item"><span class="feature-bullet">▸</span> 34 Pines GPIO programables con soporte de interrupción matricial.</li>
+            <li class="feature-item"><span class="feature-bullet">▸</span> 18 Canales ADC de 12 bits de resolución y 2 DACs de 8 bits para audio.</li>
+            <li class="feature-item"><span class="feature-bullet">▸</span> 16 Canales PWM independientes por hardware (LEDC).</li>
+            <li class="feature-item"><span class="feature-bullet">▸</span> Interfaces: 3 UARTs, 2 I2C, 4 SPI, bus CAN 2.0 (TWAI), I2S, Ethernet MAC y 10 sensores táctiles capacitivos.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- SIMULADOR INTERACTIVO ESP32 DUAL CORE -->
+      <div class="sim-container">
+        <div class="sim-toolbar">
+          <div class="sim-title-group">
+            <span class="sim-live-tag">MONITOR DUAL-CORE</span>
+            <h3 style="font-size:1.1rem; color:#fff;">ESP32 SoC: FreeRTOS Task Dispatcher & Wi-Fi Stack</h3>
+          </div>
+          <div class="sim-controls">
+            <button id="esp-btn-wifi" class="btn btn-primary">📡 Ráfaga Wi-Fi (Core 0)</button>
+            <button id="esp-btn-heavy" class="btn btn-accent">⚡ Tarea FreeRTOS Crítica (Core 1)</button>
+          </div>
+        </div>
+
+        <canvas id="esp32-canvas" class="sim-canvas" style="height:220px;"></canvas>
+
+        <div class="sim-info-bar">
+          <div>Arquitectura: <strong>Xtensa Dual-Core 240 MHz</strong> | SO: <strong>ESP-IDF FreeRTOS</strong></div>
+          <div style="color:var(--accent-emerald);">Multitarea determinista por prioridades de 0 a 24</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 9. PLATAFORMA STM32 -->
+    <!-- ========================================================= -->
+    <section id="sec-stm32" class="section-block">
+      <div class="section-header">
+        <span class="section-badge">09. Estándar Industrial & Tiempo Real</span>
+        <h2 class="section-title">9. Plataforma STM32</h2>
+        <p class="section-subtitle">
+          Familia de microcontroladores de 32 bits basada en ARM Cortex-M de STMicroelectronics, líder en automatización industrial, dispositivos automotrices y aplicaciones de precisión.
+        </p>
+      </div>
+
+      <div class="card-grid-4">
+        <div class="tech-card">
+          <h4 style="color:var(--accent-cyan); font-family:var(--font-heading); margin-bottom:0.5rem;">STM32F0</h4>
+          <div style="font-size:0.82rem; color:var(--text-muted);">
+            • Núcleo: ARM Cortex-M0<br>
+            • Frecuencia: 48 MHz<br>
+            • Flash: 16 - 256 KB<br>
+            • <em>Uso: Básico y bajo costo</em>
+          </div>
+        </div>
+
+        <div class="tech-card">
+          <h4 style="color:var(--accent-cyan); font-family:var(--font-heading); margin-bottom:0.5rem;">STM32F4</h4>
+          <div style="font-size:0.82rem; color:var(--text-muted);">
+            • Núcleo: ARM Cortex-M4 (FPU)<br>
+            • Frecuencia: 180 MHz<br>
+            • Flash: 512 KB - 2 MB<br>
+            • <em>Uso: Propósito general y DSP</em>
+          </div>
+        </div>
+
+        <div class="tech-card">
+          <h4 style="color:var(--accent-cyan); font-family:var(--font-heading); margin-bottom:0.5rem;">STM32H7</h4>
+          <div style="font-size:0.82rem; color:var(--text-muted);">
+            • Núcleo: ARM Cortex-M7<br>
+            • Frecuencia: 480 MHz<br>
+            • Flash: 1 - 2 MB<br>
+            • <em>Uso: Rendimiento extremo</em>
+          </div>
+        </div>
+
+        <div class="tech-card">
+          <h4 style="color:var(--accent-cyan); font-family:var(--font-heading); margin-bottom:0.5rem;">STM32L4</h4>
+          <div style="font-size:0.82rem; color:var(--text-muted);">
+            • Núcleo: ARM Cortex-M4<br>
+            • Frecuencia: 80 MHz<br>
+            • Flash: 256 KB - 1 MB<br>
+            • <em>Uso: Ultra bajo consumo (μA)</em>
+          </div>
+        </div>
+      </div>
+
+      <!-- SIMULADOR DMA VS CPU EN STM32 -->
+      <div class="sim-container" style="margin-top:1.5rem;">
+        <div class="sim-toolbar">
+          <div class="sim-title-group">
+            <span class="sim-live-tag">ACELERADOR DE HARDWARE</span>
+            <h3 style="font-size:1.1rem; color:#fff;">Direct Memory Access (DMA): Transferencia Directa a 5 Msps</h3>
+          </div>
+          <div class="sim-controls">
+            <div class="btn-group">
+              <button id="stm-btn-dmamode" class="btn-tab active">Modo DMA Multi-Canal (Recomendado)</button>
+              <button id="stm-btn-cpumode" class="btn-tab">Modo Interrupción CPU Clásica</button>
+            </div>
+          </div>
+        </div>
+
+        <canvas id="stm32-dma-canvas" class="sim-canvas" style="height:230px;"></canvas>
+
+        <div class="sim-info-bar">
+          <div>Ecosistema: <strong>STM32CubeMX + HAL Drivers</strong> | RTOS: <strong>FreeRTOS / ThreadX / Zephyr</strong></div>
+          <div style="color:var(--accent-cyan);">DMA libera el núcleo ARM para ejecutar algoritmos PID sin perder muestras ADC.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 10. PLATAFORMA RASPBERRY PI -->
+    <!-- ========================================================= -->
+    <section id="sec-raspberry" class="section-block">
+      <div class="section-header">
+        <span class="section-badge">10. Single Board Computer (SBC)</span>
+        <h2 class="section-title">10. Plataforma Raspberry Pi</h2>
+        <p class="section-subtitle">
+          Computadora de placa única (SBC) de alta potencia con SoC Broadcom multinúcleo de 64 bits, capaz de ejecutar distribuciones completas de Linux y gestionar gráficos 4K.
+        </p>
+      </div>
+
+      <div class="tech-table-container">
+        <table class="tech-table">
+          <thead>
+            <tr>
+              <th>Modelo</th>
+              <th>Procesador (CPU)</th>
+              <th>Memoria RAM</th>
+              <th>Interfaces Principales</th>
+              <th>Consumo Típico</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong style="color:var(--accent-rose)">Pi Zero 2 W</strong></td>
+              <td>ARM Cortex-A53 4-core @ 1.0 GHz</td>
+              <td>512 MB LPDDR2</td>
+              <td>Wi-Fi, BLE, Mini-HDMI, Micro-USB</td>
+              <td>~1.5 W</td>
+            </tr>
+            <tr>
+              <td><strong style="color:var(--accent-rose)">Raspberry Pi 4</strong></td>
+              <td>ARM Cortex-A72 4-core @ 1.8 GHz</td>
+              <td>2 GB / 4 GB / 8 GB LPDDR4</td>
+              <td>2x Micro-HDMI 4K, USB 3.0, Gigabit Ethernet</td>
+              <td>~4 - 6 W</td>
+            </tr>
+            <tr>
+              <td><strong style="color:var(--accent-rose)">Raspberry Pi 5</strong></td>
+              <td>ARM Cortex-A76 4-core @ 2.4 GHz</td>
+              <td>4 GB / 8 GB LPDDR4X</td>
+              <td>PCIe 2.0 x1, Dual 4K60, chip I/O RP1 a 800 MHz</td>
+              <td>~5 - 12 W</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card-grid-2" style="margin-top:1.5rem;">
+        <div class="tech-card">
+          <h3 class="card-title"><span class="card-icon">🔌</span> GPIO de 40 Pines & Conectividad</h3>
+          <ul class="feature-list">
+            <li class="feature-item"><span class="feature-bullet">▸</span> 28 Pines GPIO digitales programables mediante Python, C++, Node.js o Rust.</li>
+            <li class="feature-item"><span class="feature-bullet">▸</span> Buses por hardware: SPI, I2C, UART, I2S y modulación PWM por software/hardware.</li>
+            <li class="feature-item"><span class="feature-bullet">▸</span> Conector CSI para cámaras de alta resolución y DSI para pantallas táctiles oficiales.</li>
+          </ul>
+        </div>
+
+        <div class="tech-card">
+          <h3 class="card-title"><span class="card-icon">💡</span> Casos de Uso Destacados</h3>
+          <ul class="feature-list">
+            <li class="feature-item"><span class="feature-bullet">▸</span> Servidor doméstico local (NAS, VPN, Docker, Servidor Web Nginx).</li>
+            <li class="feature-item"><span class="feature-bullet">▸</span> Automatización domótica centralizada con <strong>Home Assistant</strong>.</li>
+            <li class="feature-item"><span class="feature-bullet">▸</span> Robótica avanzada y visión computacional con OpenCV y redes neuronales Edge.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 11. COMPARATIVA DE SISTEMAS EMBEBIDOS -->
+    <!-- ========================================================= -->
+    <section id="sec-comparative" class="section-block">
+      <div class="section-header">
+        <span class="section-badge">11. Síntesis Técnica</span>
+        <h2 class="section-title">11. Comparativa Integral de Sistemas Embebidos</h2>
+        <p class="section-subtitle">
+          Matriz consolidada de parámetros clave para la selección adecuada de hardware en ingeniería.
+        </p>
+      </div>
+
+      <div style="margin-bottom:1rem; display:flex; gap:0.5rem; flex-wrap:wrap;">
+        <button class="btn btn-tab spec-filter-btn active" data-filter="all">Todas las Plataformas</button>
+        <button class="btn btn-tab spec-filter-btn" data-filter="mcu">Microcontroladores (MCU)</button>
+        <button class="btn btn-tab spec-filter-btn" data-filter="sbc">Single Board Computer (SBC)</button>
+      </div>
+
+      <div class="tech-table-container">
+        <table class="tech-table">
+          <thead>
+            <tr>
+              <th>Sistema</th>
+              <th>Arquitectura</th>
+              <th>Sistema Operativo</th>
+              <th>Potencia / Consumo</th>
+              <th>Frecuencia Reloj</th>
+              <th>Uso Principal</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="spec-row" data-category="mcu">
+              <td><strong style="color:#00f0ff">Arduino Uno</strong></td>
+              <td>Harvard (AVR 8-bit / ARM-M)</td>
+              <td><span class="badge-tag badge-cyan">Bare Metal (Sin SO)</span></td>
+              <td>~0.5 W (Ultra bajo)</td>
+              <td>16 - 64 MHz</td>
+              <td>Sensores básicos, actuadores simples, educación y prototipado rápido.</td>
+            </tr>
+            <tr class="spec-row" data-category="mcu">
+              <td><strong style="color:#38bdf8">ESP32</strong></td>
+              <td>Harvard (Xtensa / RISC-V)</td>
+              <td><span class="badge-tag badge-emerald">FreeRTOS (ESP-IDF)</span></td>
+              <td>~0.8 W (Bajo)</td>
+              <td>240 MHz (Doble Núcleo)</td>
+              <td>Dispositivos IoT, nodos Wi-Fi/Bluetooth, sensores inalámbricos remotos.</td>
+            </tr>
+            <tr class="spec-row" data-category="mcu">
+              <td><strong style="color:#10b981">STM32</strong></td>
+              <td>Harvard (ARM Cortex-M)</td>
+              <td><span class="badge-tag badge-amber">RTOS / Bare Metal</span></td>
+              <td>~1.0 W (Eficiente)</td>
+              <td>48 - 480 MHz</td>
+              <td>Control industrial, automotriz, tiempo real crítico, buses CAN y DSP.</td>
+            </tr>
+            <tr class="spec-row" data-category="sbc">
+              <td><strong style="color:#f43f5e">Raspberry Pi</strong></td>
+              <td>Von Neumann (ARM Cortex-A)</td>
+              <td><span class="badge-tag badge-purple">Linux Completo (Debian)</span></td>
+              <td>~5.0 W (Medio)</td>
+              <td>1.8 - 2.4 GHz (Quad-Core)</td>
+              <td>Computación general, servidores locales, visión artificial y centros multimedia.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 12. CONCLUSIONES & ASISTENTE SELECTOR (PROJECT MATCHER) -->
+    <!-- ========================================================= -->
+    <section id="sec-matcher" class="section-block">
+      <div class="section-header">
+        <span class="section-badge">12. Asistente de Decisión</span>
+        <h2 class="section-title">12. Conclusiones & Selector de Plataforma ("Project Matcher")</h2>
+        <p class="section-subtitle">
+          El futuro del cómputo es <strong>heterogéneo, eficiente y especializado</strong>. Responde a las siguientes preguntas sobre tu proyecto para obtener la recomendación de silicio óptima:
+        </p>
+      </div>
+
+      <div class="wizard-card">
+        <form id="wizard-form">
+          <div class="wizard-questions">
+            <!-- Pregunta 1 -->
+            <div class="wizard-q-box">
+              <div class="wizard-q-title">1. ¿Qué tipo de conectividad necesitas?</div>
+              <div class="wizard-options">
+                <label class="radio-custom">
+                  <input type="radio" name="w_conn" value="wifi_ble" checked>
+                  <span>Wi-Fi / Bluetooth BLE Inalámbrico</span>
+                </label>
+                <label class="radio-custom">
+                  <input type="radio" name="w_conn" value="industrial_can">
+                  <span>Bus CAN / Industrial / RS485 / Ethernet</span>
+                </label>
+                <label class="radio-custom">
+                  <input type="radio" name="w_conn" value="none">
+                  <span>Solo pines GPIO / I2C / UART locales</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Pregunta 2 -->
+            <div class="wizard-q-box">
+              <div class="wizard-q-title">2. ¿Qué nivel de cómputo requieres?</div>
+              <div class="wizard-options">
+                <label class="radio-custom">
+                  <input type="radio" name="w_compute" value="basic" checked>
+                  <span>Lectura de sensores & lógica básica</span>
+                </label>
+                <label class="radio-custom">
+                  <input type="radio" name="w_compute" value="dsp_math">
+                  <span>Matemáticas de coma flotante / PID / DSP</span>
+                </label>
+                <label class="radio-custom">
+                  <input type="radio" name="w_compute" value="heavy_ai_os">
+                  <span>Visión artificial / Linux OS / Servidor Web</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Pregunta 3 -->
+            <div class="wizard-q-title">3. ¿Qué exigencia de Tiempo Real tienes?</div>
+            <div class="wizard-options">
+              <label class="radio-custom">
+                <input type="radio" name="w_realtime" value="hard_critical">
+                <span>Hard Real-Time crítico (microsegundos exactos)</span>
+              </label>
+              <label class="radio-custom">
+                <input type="radio" name="w_realtime" value="rtos" checked>
+                <span>Multitarea determinista con RTOS</span>
+              </label>
+              <label class="radio-custom">
+                <input type="radio" name="w_realtime" value="soft">
+                <span>Tiempo no crítico (sistema operativo convencional)</span>
+              </label>
+            </div>
+
+            <!-- Pregunta 4 -->
+            <div class="wizard-q-box">
+              <div class="wizard-q-title">4. ¿Cómo alimentarás el dispositivo?</div>
+              <div class="wizard-options">
+                <label class="radio-custom">
+                  <input type="radio" name="w_power" value="coin_battery">
+                  <span>Batería pequeña / Pila de botón (meses/años)</span>
+                </label>
+                <label class="radio-custom">
+                  <input type="radio" name="w_power" value="battery" checked>
+                  <span>Batería recargable Li-Po / USB portátil</span>
+                </label>
+                <label class="radio-custom">
+                  <input type="radio" name="w_power" value="mains">
+                  <span>Fuente de alimentación fija conectada a red</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </form>
+
+        <!-- Dynamic Recommendation Box -->
+        <div id="wizard-result" class="wizard-result-box">
+          <!-- Populated by JavaScript -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="footer-quote">
+      "El futuro de la computación es heterogéneo, eficiente y especializado."
+    </div>
+    <p>
+      Plataforma interactiva basada en el análisis técnico de <em>Arquitecturas de Computadoras y Sistemas Embebidos</em>.<br>
+      Construido con HTML5, Canvas 2D, Web Audio API y CSS moderno.
+    </p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/simulators.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
